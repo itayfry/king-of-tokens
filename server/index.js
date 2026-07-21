@@ -16,7 +16,7 @@ const taskTypes = [
 ]
 
 const freshGame = () => ({
-  score: 0, tokens: [9, 9, 9], queue: [], selected: [], lastSpawn: now(), startedAt: now(), gameOver: false, message: 'THE ORACLE IS ONLINE. ACCEPT A TASK.', highScores: []
+  score: 0, tokens: [9, 9, 9], queue: [], selected: [], lastSpawn: now(), startedAt: now(), gameOver: false, paused: false, message: 'THE ORACLE IS ONLINE. ACCEPT A TASK.', highScores: []
 })
 let db = { game: freshGame(), highScores: [] }
 
@@ -28,7 +28,7 @@ function newTask() {
 }
 function tick() {
   const g = db.game
-  if (g.gameOver) return
+  if (g.gameOver || g.paused) return
   const elapsed = now() - g.startedAt
   const rate = Math.max(2200, 5600 - Math.floor(elapsed / 7000) * 260)
   if (now() - g.lastSpawn > rate && g.queue.length < 5) { g.queue.push(newTask()); g.lastSpawn = now() }
@@ -46,6 +46,7 @@ const server = http.createServer(async (req, res) => {
     let body = ''; for await (const c of req) body += c
     const { type, value } = JSON.parse(body || '{}'); const g = db.game; tick()
     if (g.gameOver) return json(res, 200, publicState())
+    if (type === 'pause') { g.paused = !g.paused; g.message = g.paused ? 'TIME FOLDS. THE QUEUE IS PAUSED.' : 'TIME FLOWS AGAIN. STAY SHARP.' }
     if (type === 'select' && g.selected.length < 9) { g.selected.push(value); g.message = 'TOKEN LAYER ADDED.' }
     if (type === 'clear') { g.selected = []; g.message = 'PROMPT DISCARDED.' }
     if (type === 'refill') { g.tokens = g.tokens.map((v, i) => i === value ? 9 : v); g.message = 'TOKEN TRAY REFILLED.' }

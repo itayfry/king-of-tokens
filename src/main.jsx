@@ -17,7 +17,7 @@ function App() {
   useEffect(() => { const id = setInterval(() => api('/api/state').then(update), 650); return () => clearInterval(id) }, [])
   if (!game) return <main className="loading">BOOTING THE SANDWORM...</main>
   return <main>
-    <header><div className="brand"><span className="spark">✦</span><div><h1>KING <em>OF</em> TOKENS</h1><p>SHAI HULUD'S TASK EMPORIUM</p></div></div><div className="score"><span>REPUTATION</span><b>{String(game.score).padStart(4, '0')}</b></div></header>
+    <header><div className="brand"><span className="spark">✦</span><div><h1>KING <em>OF</em> TOKENS</h1><p>SHAI HULUD'S TASK EMPORIUM</p></div></div><div className="header-actions"><button className="pause" onClick={() => action('pause')}>{game.paused ? '▶ RESUME' : 'Ⅱ PAUSE'}</button><div className="score"><span>REPUTATION</span><b>{String(game.score).padStart(4, '0')}</b></div></div></header>
     <section className="marquee"><span>◈</span> {game.message} <span>◈</span></section>
     <div className="game-grid">
       <aside className="oracle"><div className="halo">◉</div><div className="face">◔</div><h2>SHAI HULUD</h2><p>THE TOKEN SULTAN</p><div className="speech">"Bring me clean prompts,<br/>and I shall bring wonders."</div><button className="broadcast" disabled={game.score < 100} onClick={() => action('broadcast')}>⌁ BROADCAST CALM<br/><small>100 REPUTATION</small></button></aside>
