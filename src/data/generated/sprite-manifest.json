@@ -1,0 +1,15 @@
+{
+  "@generated": "sprite-atlas-builder v0.4.1 - do not edit by hand",
+  "atlas": "sprites/shop-atlas.png",
+  "sprites": {
+    "crown-gold": { "x": 0, "y": 0, "w": 32, "h": 32 },
+    "crown-silver": { "x": 32, "y": 0, "w": 32, "h": 32 },
+    "crown-jester": { "x": 64, "y": 0, "w": 32, "h": 32 },
+    "cardback-nebula": { "x": 0, "y": 32, "w": 32, "h": 32 },
+    "cardback-tiger": { "x": 32, "y": 32, "w": 32, "h": 32 },
+    "cardback-classic": { "x": 64, "y": 32, "w": 32, "h": 32 },
+    "table-emerald": { "x": 0, "y": 64, "w": 32, "h": 32 },
+    "table-sunset": { "x": 32, "y": 64, "w": 32, "h": 32 },
+    "table-midnight": { "x": 64, "y": 64, "w": 32, "h": 32 }
+  }
+}
