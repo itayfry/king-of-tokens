@@ -15,6 +15,7 @@ function App() {
   const action = (type, value) => api('/api/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type, value }) }).then(update)
   useEffect(() => { api('/api/reset', { method: 'POST' }).then(update) }, [])
   useEffect(() => { const id = setInterval(() => api('/api/state').then(update), 650); return () => clearInterval(id) }, [])
+  useEffect(() => { const handleKey = event => { if (event.key >= '1' && event.key <= '3') action('select', Number(event.key) - 1); if (event.key === 'Backspace') action('clear'); if (event.key === 'Enter') action('serve') }; window.addEventListener('keydown', handleKey); return () => window.removeEventListener('keydown', handleKey) }, [])
   if (!game) return <main className="loading">BOOTING THE SANDWORM...</main>
   return <main>
     <header><div className="brand"><span className="spark">✦</span><div><h1>KING <em>OF</em> TOKENS</h1><p>SHAI HULUD'S TASK EMPORIUM</p></div></div><div className="score"><span>REPUTATION</span><b>{String(game.score).padStart(4, '0')}</b></div></header>
@@ -26,7 +27,7 @@ function App() {
       </section>
       <aside className="queue"><div className="section-label">02 / CLIENT QUEUE <b>{game.queue.length}/5</b></div>{game.queue.map((task, i) => <article className="client" key={task.id}><div className="avatar">{task.name.slice(0,1)}</div><div><strong>{task.name}</strong><p>{task.request}</p><div className="need">NEEDS {task.needs.map((n, x) => <span key={x} className={trayInfo[x].color}>{trayInfo[x].icon}×{n}</span>)}</div></div><div className="patience"><i style={{ height: `${Math.max(0, task.patience)}%` }} /></div></article>)}{!game.queue.length && <div className="empty-queue">AWAITING TRANSMISSIONS...</div>}</aside>
     </div>{game.gameOver && <div className="gameover"><div><h2>THE QUEUE HAS RIOTED</h2><p>Final reputation: {game.score}</p><button onClick={() => api('/api/reset', { method: 'POST' }).then(update)}>REBOOT EMPORIUM</button></div></div>}
-    <footer>HAND-CRAFTED AI TASKS · NO ACTUAL MODELS WERE DISTURBED · ↑ KEEP THE CLIENTS CALM</footer>
+    <footer>1–3 ADD TOKEN LAYERS · ENTER SHIPS · BACKSPACE CLEARS · ↑ KEEP THE CLIENTS CALM</footer>
   </main>
 }
 createRoot(document.getElementById('root')).render(<App />)
