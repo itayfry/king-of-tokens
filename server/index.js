@@ -16,7 +16,7 @@ const taskTypes = [
 ]
 
 const freshGame = () => ({
-  score: 0, tokens: [9, 9, 9], queue: [], selected: [], lastSpawn: now(), startedAt: now(), gameOver: false, message: 'THE ORACLE IS ONLINE. ACCEPT A TASK.', highScores: []
+  score: 0, tasksShipped: 0, tokens: [9, 9, 9], queue: [], selected: [], lastSpawn: now(), startedAt: now(), gameOver: false, message: 'THE ORACLE IS ONLINE. ACCEPT A TASK.', highScores: []
 })
 let db = { game: freshGame(), highScores: [] }
 
@@ -57,7 +57,7 @@ const server = http.createServer(async (req, res) => {
         const selectedCounts = [0, 1, 2].map(index => g.selected.filter(layer => layer === index).length)
         if (JSON.stringify(selectedCounts) !== JSON.stringify(task.needs)) g.message = 'HALLUCINATION! THAT PROMPT DOES NOT MATCH.'
         else if (task.needs.some((n, i) => g.tokens[i] < n)) g.message = 'OUT OF TOKENS. REFILL A TRAY.'
-        else { g.tokens = g.tokens.map((v, i) => v - task.needs[i]); g.queue.shift(); g.selected = []; g.score += 25; g.message = `SHIPPED: ${task.name.toUpperCase()}. +25 CREDIT.` }
+        else { g.tokens = g.tokens.map((v, i) => v - task.needs[i]); g.queue.shift(); g.selected = []; g.score += 25; g.tasksShipped += 1; g.message = `SHIPPED: ${task.name.toUpperCase()}. +25 CREDIT.` }
       }
     }
     await persist(); return json(res, 200, publicState())
